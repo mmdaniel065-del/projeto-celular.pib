@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Células - PIB Marechal</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --secondary: #2e7d32;
+      --accent: #f9a825;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #333;
+      --border: #dde1e7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f5f7fa 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a252f, #2c3e50);
+      color: white;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: white;
+      padding: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    form { padding: 28px 24px 36px; }
+
+    .form-group { margin-bottom: 22px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .radio-option:hover, .checkbox-option:hover {
+      border-color: var(--primary);
+      background: #f0f5ff;
+    }
+
+    .radio-option input, .checkbox-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .section-box {
+      display: none;
+      margin-top: 10px;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .section-box.visible { display: block; animation: fadeIn 0.3s ease; }
+
+    .leader-section { background: #f0f7f0; border: 1px solid #c8e6c9; }
+    .participant-section { background: #eef4ff; border: 1px solid #c5d8f7; }
+    .supervisor-section { background: #fff8e6; border: 1px solid #ffe082; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-box h3 {
+      margin-bottom: 16px;
+      font-size: 1.15rem;
+    }
+
+    .leader-section h3 { color: var(--secondary); }
+    .participant-section h3 { color: #1a56db; }
+    .supervisor-section h3 { color: #e65100; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .rating-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .rating-group label {
+      text-align: center;
+      font-weight: 500;
+      font-size: 0.82rem;
+      padding: 8px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .rating-group input { display: none; }
+
+    .rating-group label:has(input:checked) {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .cells-grid, .ministry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .cells-grid, .ministry-grid { grid-template-columns: 1fr; }
+    }
+
+    .celula-avaliacao {
+      background: #fff;
+      border: 1px solid #ffcc80;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .celula-avaliacao h4 {
+      color: #e65100;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      border-bottom: 2px solid #ffe0b2;
+      padding-bottom: 8px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--secondary), #1b5e20);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <!-- LOGO DA IGREJA (coloque o arquivo logo.png junto com este HTML) -->
+      <img src="logo.png" alt="Logo PIB Marechal" class="logo">
+      <h1>📋 Formulário de Células</h1>
+      <p>PIB Marechal – Acompanhe o crescimento das células</p>
+    </header>
+
+    <form name="celulas" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/">
+      <input type="hidden" name="form-name" value="celulas">
+      <p class="hidden">
+        <label>Não preencha este campo: <input name="bot-field"></label>
+      </p>
+
+      <!-- Nome completo -->
+      <div class="form-group">
+        <label for="nome">Nome completo *</label>
+        <input type="text" id="nome" name="Nome Completo" required placeholder="Digite seu nome completo">
+      </div>
+
+      <!-- Célula -->
+      <div class="form-group">
+        <label for="celula">Em qual célula você está? *</label>
+        <select id="celula" name="Célula (Líder)" required>
+          <option value="">Selecione a célula...</option>
+          <option value="Daniel Souza">Daniel Souza</option>
+          <option value="Davi Souza">Davi Souza</option>
+          <option value="Dona Dina">Dona Dina</option>
+          <option value="Eliete Campos">Eliete Campos</option>
+          <option value="Fernando">Fernando</option>
+          <option value="Francinilton Alves">Francinilton Alves</option>
+          <option value="Gabriela Barcellos">Gabriela Barcellos</option>
+          <option value="Gisela Barbosa">Gisela Barbosa</option>
+          <option value="Graziela Iantorno">Graziela Iantorno</option>
+          <option value="Ielmo Alosio">Ielmo Alosio</option>
+          <option value="J. JONAS">J. JONAS</option>
+          <option value="João Paulo">João Paulo</option>
+          <option value="Joel Lemos">Joel Lemos</option>
+          <option value="Junior Iantorno">Junior Iantorno</option>
+          <option value="Mary Lucia">Mary Lucia</option>
+          <option value="Rafael Barbosa">Rafael Barbosa</option>
+          <option value="Thais Lima">Thais Lima</option>
+          <option value="Thiago Fiorine">Thiago Fiorine</option>
+        </select>
+      </div>
+
+      <!-- Função -->
+      <div class="form-group">
+        <label>Qual é a sua função? *</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="Função" value="Líder da Célula" required>
+            <span>Líder da Célula</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="Função" value="Auxiliar de Célula">
+            <span>Auxiliar de Célula</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="Função" value="Participante">
+            <span>Participante</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="Função" value="Supervisor">
+            <span>Supervisor</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- ==================== SEÇÃO LÍDER ==================== -->
+      <div id="leaderSection" class="section-box leader-section">
+        <h3>📊 Relatório do Líder</h3>
+
+        <div class="form-group">
+          <label for="emailLider">Seu e-mail (para relatório mensal) *</label>
+          <input type="email" id="emailLider" name="E-mail do Líder" placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label for="casa">Em qual casa fazem a célula? *</label>
+          <input type="text" id="casa" name="Casa da Célula" placeholder="Endereço ou nome da casa">
+        </div>
+
+        <div class="form-group">
+          <label for="anfitriao">Quem é o anfitrião? *</label>
+          <input type="text" id="anfitriao" name="Anfitrião" placeholder="Nome do anfitrião">
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="diaSemana">Dia da semana da célula *</label>
+            <select id="diaSemana" name="Dia da Semana">
+              <option value="">Selecione...</option>
+              <option value="Segunda-feira">Segunda-feira</option>
+              <option value="Terça-feira">Terça-feira</option>
+              <option value="Quarta-feira">Quarta-feira</option>
+              <option value="Quinta-feira">Quinta-feira</option>
+              <option value="Sexta-feira">Sexta-feira</option>
+              <option value="Sábado">Sábado</option>
+              <option value="Domingo">Domingo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="horario">Horário da reunião *</label>
+            <input type="time" id="horario" name="Horário da Reunião">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dataInicio">Data em que a célula se iniciou *</label>
+          <input type="date" id="dataInicio" name="Data de Início da Célula">
+        </div>
+
+        <div class="form-group">
+          <label>Já houve multiplicação? *</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="Já houve multiplicação" value="Sim" id="multSim">
+              <span>Sim</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="Já houve multiplicação" value="Não" id="multNao">
+              <span>Não</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="qtdMultiplicacaoBox" style="display:none;">
+          <label for="qtdMultiplicacao">Quantas multiplicações houveram?</label>
+          <input type="number" id="qtdMultiplicacao" name="Quantidade de Multiplicações" min="1" placeholder="Ex: 2">
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="visitantes">Visitantes em média</label>
+            <input type="number" id="visitantes" name="Visitantes médios" min="0" placeholder="Ex: 3">
+          </div>
+          <div class="form-group">
+            <label for="discipulado">Em processo de discipulado</label>
+            <input type="number" id="discipulado" name="Em discipulado" min="0" placeholder="Ex: 5">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="ativos">Trabalham de forma ativa na igreja</label>
+            <input type="number" id="ativos" name="Membros ativos na igreja" min="0" placeholder="Ex: 8">
+          </div>
+          <div class="form-group">
+            <label for="membros">Total de membros da célula</label>
+            <input type="number" id="membros" name="Total de membros" min="0" placeholder="Ex: 15">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="auxiliar">Nome do(a) auxiliar</label>
+          <input type="text" id="auxiliar" name="Nome do Auxiliar" placeholder="Nome do auxiliar">
+        </div>
+      </div>
+
+      <!-- ==================== SEÇÃO PARTICIPANTE / AUXILIAR ==================== -->
+      <div id="participantSection" class="section-box participant-section">
+        <h3>⭐ Avaliação da Célula</h3>
+
+        <div class="form-group">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefone" name="Telefone" placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="form-group">
+          <label for="emailPart">Seu e-mail *</label>
+          <input type="email" id="emailPart" name="E-mail" placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label>Como você avalia os encontros da célula?</label>
+          
+          <p style="margin: 12px 0 6px; font-weight: 600;">Quebra-gelo</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Quebra-gelo" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Quebra-gelo" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Quebra-gelo" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Quebra-gelo" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 14px 0 6px; font-weight: 600;">Exaltação</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Exaltação" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Exaltação" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Exaltação" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Exaltação" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 14px 0 6px; font-weight: 600;">Edificação</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Edificação" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Edificação" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Edificação" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Edificação" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 14px 0 6px; font-weight: 600;">Evangelização</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Evangelização" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Evangelização" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Evangelização" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Evangelização" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ajudaMinisterial">Como a célula tem ajudado você ministerialmente?</label>
+          <textarea id="ajudaMinisterial" name="Ajuda Ministerial" placeholder="Conte um pouco..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Qual ministério você deseja exercer na igreja?</label>
+          <div class="ministry-grid">
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Educação Cristã"> Educação Cristã</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Infantil"> Infantil</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Evangelismo e Missões"> Evangelismo e Missões</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Família"> Família</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Integração Eclesiástica"> Integração Eclesiástica</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Ação Social"> Ação Social</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Louvor"> Louvor</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Recepção"> Recepção</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Ministério de Som"> Ministério de Som</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Ministério de Transmissão"> Ministério de Transmissão</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Ministério da Mídia"> Ministério da Mídia</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Pregação"> Pregação</label>
+            <label class="checkbox-option"><input type="checkbox" name="Ministério Desejado" value="Coro"> Coro</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SEÇÃO SUPERVISOR ==================== -->
+      <div id="supervisorSection" class="section-box supervisor-section">
+        <h3>🛡️ Relatório do Supervisor</h3>
+
+        <div class="form-group">
+          <label for="qtdCelulas">Quantas células você está supervisionando? *</label>
+          <input type="number" id="qtdCelulas" name="Quantidade de Células Supervisionadas" min="1" placeholder="Ex: 3">
+        </div>
+
+        <div class="form-group">
+          <label>Quais células você supervisiona? (marque todas)</label>
+          <div class="cells-grid" id="cellsCheckboxes">
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Daniel Souza" class="celula-check"> Daniel Souza</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Davi Souza" class="celula-check"> Davi Souza</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Dona Dina" class="celula-check"> Dona Dina</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Eliete Campos" class="celula-check"> Eliete Campos</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Fernando" class="celula-check"> Fernando</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Francinilton Alves" class="celula-check"> Francinilton Alves</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Gabriela Barcellos" class="celula-check"> Gabriela Barcellos</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Gisela Barbosa" class="celula-check"> Gisela Barbosa</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Graziela Iantorno" class="celula-check"> Graziela Iantorno</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Ielmo Alosio" class="celula-check"> Ielmo Alosio</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="J. JONAS" class="celula-check"> J. JONAS</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="João Paulo" class="celula-check"> João Paulo</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Joel Lemos" class="celula-check"> Joel Lemos</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Junior Iantorno" class="celula-check"> Junior Iantorno</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Mary Lucia" class="celula-check"> Mary Lucia</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Rafael Barbosa" class="celula-check"> Rafael Barbosa</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Thais Lima" class="celula-check"> Thais Lima</label>
+            <label class="checkbox-option"><input type="checkbox" name="Células Supervisionadas" value="Thiago Fiorine" class="celula-check"> Thiago Fiorine</label>
+          </div>
+        </div>
+
+        <!-- Avaliações individuais de cada célula -->
+        <div id="avaliacoesIndividuais"></div>
+
+        <div class="form-group">
+          <label for="telefoneSup">Telefone / WhatsApp *</label>
+          <input type="tel" id="telefoneSup" name="Telefone do Supervisor" placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="form-group">
+          <label for="emailSup">Seu e-mail *</label>
+          <input type="email" id="emailSup" name="E-mail do Supervisor" placeholder="seuemail@exemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label for="idade">Idade *</label>
+          <input type="number" id="idade" name="Idade" min="15" max="100" placeholder="Ex: 35">
+        </div>
+      </div>
+
+      <button type="submit">Enviar Formulário</button>
+      <p class="note">* Campos obrigatórios. As informações serão salvas no painel do Netlify.</p>
+    </form>
+  </div>
+
+  <script>
+    const radios = document.querySelectorAll('input[name="Função"]');
+    const leaderSection = document.getElementById('leaderSection');
+    const participantSection = document.getElementById('participantSection');
+    const supervisorSection = document.getElementById('supervisorSection');
+    const avaliacoesIndividuais = document.getElementById('avaliacoesIndividuais');
+
+    const emailLider = document.getElementById('emailLider');
+    const casa = document.getElementById('casa');
+    const anfitriao = document.getElementById('anfitriao');
+    const diaSemana = document.getElementById('diaSemana');
+    const horario = document.getElementById('horario');
+    const dataInicio = document.getElementById('dataInicio');
+    const telefone = document.getElementById('telefone');
+    const emailPart = document.getElementById('emailPart');
+    const telefoneSup = document.getElementById('telefoneSup');
+    const emailSup = document.getElementById('emailSup');
+    const idade = document.getElementById('idade');
+    const qtdCelulas = document.getElementById('qtdCelulas');
+
+    const multSim = document.getElementById('multSim');
+    const multNao = document.getElementById('multNao');
+    const qtdMultiplicacaoBox = document.getElementById('qtdMultiplicacaoBox');
+
+    function criarAvaliacaoCelula(nomeCelula) {
+      return `
+        <div class="celula-avaliacao">
+          <h4>📋 Avaliação da Célula: ${nomeCelula}</h4>
+
+          <p style="margin: 10px 0 6px; font-weight: 600;">Encontros</p>
+          
+          <p style="margin: 8px 0 4px; font-size: 0.9rem;">Quebra-gelo</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Quebra-gelo - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Quebra-gelo - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Quebra-gelo - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Quebra-gelo - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 10px 0 4px; font-size: 0.9rem;">Exaltação</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Exaltação - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Exaltação - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Exaltação - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Exaltação - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 10px 0 4px; font-size: 0.9rem;">Edificação</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Edificação - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Edificação - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Edificação - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Edificação - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 10px 0 4px; font-size: 0.9rem;">Evangelismo</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Evangelismo - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Evangelismo - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Evangelismo - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Evangelismo - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 18px 0 6px; font-weight: 600;">Crescimento da Célula</p>
+
+          <p style="margin: 8px 0 4px; font-size: 0.9rem;">Para cima (Intimidade com Deus)</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Para cima - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Para cima - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Para cima - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Para cima - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 10px 0 4px; font-size: 0.9rem;">Para dentro (Comunhão)</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Para dentro - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Para dentro - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Para dentro - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Para dentro - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 10px 0 4px; font-size: 0.9rem;">Para fora (Evangelização)</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Para fora - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Para fora - ${nomeCelula}" value="Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Para fora - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Para fora - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+
+          <p style="margin: 10px 0 4px; font-size: 0.9rem;">Para frente (Treinamento de novos líderes)</p>
+          <div class="rating-group">
+            <label><input type="radio" name="Para frente - ${nomeCelula}" value="Ruim"><span>Ruim</span></label>
+            <label><input type="radio" name="Para frente - ${nomeCelula}" value="Regular"><span>Regular"><span>Regular</span></label>
+            <label><input type="radio" name="Para frente - ${nomeCelula}" value="Bom"><span>Bom</span></label>
+            <label><input type="radio" name="Para frente - ${nomeCelula}" value="Muito Bom"><span>Muito Bom</span></label>
+          </div>
+        </div>
+      `;
+    }
+
+    function atualizarAvaliacoes() {
+      const checkboxes = document.querySelectorAll('.celula-check:checked');
+      let html = '';
+      checkboxes.forEach(cb => {
+        html += criarAvaliacaoCelula(cb.value);
+      });
+      avaliacoesIndividuais.innerHTML = html;
+    }
+
+    document.querySelectorAll('.celula-check').forEach(cb => {
+      cb.addEventListener('change', atualizarAvaliacoes);
+    });
+
+    function atualizarSecoes() {
+      const selecionado = document.querySelector('input[name="Função"]:checked')?.value;
+
+      leaderSection.classList.remove('visible');
+      participantSection.classList.remove('visible');
+      supervisorSection.classList.remove('visible');
+
+      [emailLider, casa, anfitriao, diaSemana, horario, dataInicio, telefone, emailPart, telefoneSup, emailSup, idade, qtdCelulas].forEach(el => {
+        if (el) el.required = false;
+      });
+
+      if (selecionado === 'Líder da Célula') {
+        leaderSection.classList.add('visible');
+        emailLider.required = true;
+        casa.required = true;
+        anfitriao.required = true;
+        diaSemana.required = true;
+        horario.required = true;
+        dataInicio.required = true;
+      } 
+      else if (selecionado === 'Auxiliar de Célula' || selecionado === 'Participante') {
+        participantSection.classList.add('visible');
+        telefone.required = true;
+        emailPart.required = true;
+      }
+      else if (selecionado === 'Supervisor') {
+        supervisorSection.classList.add('visible');
+        qtdCelulas.required = true;
+        telefoneSup.required = true;
+        emailSup.required = true;
+        idade.required = true;
+        atualizarAvaliacoes();
+      }
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', atualizarSecoes);
+    });
+
+    multSim?.addEventListener('change', () => {
+      qtdMultiplicacaoBox.style.display = 'block';
+    });
+    multNao?.addEventListener('change', () => {
+      qtdMultiplicacaoBox.style.display = 'none';
+      document.getElementById('qtdMultiplicacao').value = '';
+    });
+  </script>
+</body>
+</html>
